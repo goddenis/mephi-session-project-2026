@@ -1,0 +1,142 @@
+    1  sudo 
+    2  sudo sh autorun.sh 
+    3  sl
+    4  ls
+    5  ls /mnt/
+    6  ls
+    7  sudo sh VBoxLinuxAdditions.run
+    8  sudo dnf install -y gcc make perl kernel-devel kernel-headers dkms
+    9  ping ya.ru
+   10  ip a
+   11  nmcli con show 
+   12  nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.100/24
+   13  nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
+   14  nmcli con mod "Wired connection 1" ipv4.dns 8.8.8.8
+   15  nmcli con mod "Wired connection 1" ipv4.method manual
+   16  nmcli con up "Wired connection 1"
+   17  hostnamectl set-hostname mephi-2026.domain.local
+   18  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   19  ping -c 4 192.168.1.1 >> /tmp/network_check.txt 
+   20  cat /tmp/network_check.txt 
+   21  ip route
+   22  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   23  ping -c 4 192.168.1.1 >> /tmp/network_check.txt 
+   24  cat /tmp/network_check.txt 
+   25  dnf install -y nginx tcpdump libcap-ng-utils
+   26  sudo dnf install -y nginx tcpdump libcap-ng-utils
+   27  cd /tmp
+   28  dnf download tcpdump
+   29  ls
+   30  rpm -ivh tcpdump-4.99.6-2.fc43.x86_64.rpm 
+   31  sudo rpm -ivh tcpdump-4.99.6-2.fc43.x86_64.rpm 
+   32  fdisk /dev/sdb
+   33  history > ~/hitory.txt
+   34  cd ~
+   35  ls
+   36  cat history.txt
+   37  cat hitory.txt 
+   38  history 
+   39  su
+   40  history -a
+   41* history 1  sudo 
+    2  sudo sh autorun.sh 
+    3  sl
+    4  ls
+    5  ls /mnt/
+    6  ls
+    7  sudo sh VBoxLinuxAdditions.run
+    8  sudo dnf install -y gcc make perl kernel-devel kernel-headers dkms
+    9  ping ya.ru
+   10  ip a
+   11  nmcli con show 
+   12  nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.100/24
+   13  nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
+   14  nmcli con mod "Wired connection 1" ipv4.dns 8.8.8.8
+   15  nmcli con mod "Wired connection 1" ipv4.method manual
+   16  nmcli con up "Wired connection 1"
+   17  hostnamectl set-hostname mephi-2026.domain.local
+   18  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   19  ping -c 4 192.168.1.1 >> /tmp/network_check.txt 
+   20  cat /tmp/network_check.txt 
+   21  ip route
+   22  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   23  ping -c 4 192.168.1.1 >> /tmp/network_check.txt 
+   24  cat /tmp/network_check.txt 
+   25  dnf install -y nginx tcpdump libcap-ng-utils
+   26  sudo dnf install -y nginx tcpdump libcap-ng-utils
+   27  cd /tmp
+   28  dnf download tcpdump
+   29  ls
+   30  rpm -ivh tcpdump-4.99.6-2.fc43.x86_64.rpm 
+   31  sudo rpm -ivh tcpdump-4.99.6-2.fc43.x86_64.rpm 
+   32  fdisk /dev/sdb
+   33  history > ~/hitory.txt
+   34  cd ~
+   35  ls
+   36  cat history.txt
+   37  cat hitory.txt 
+   38  fdisk /dev/sdb
+   39  sudo fdisk /dev/sdb
+   40  echp -e "n\np\n1\n\n\nw" | fdisk /dev/sdb
+   41  sudo echo -e "n\np\n1\n\n\nw" | fdisk /dev/sdb
+   42  echo -e "n\np\n1\n\n\nw" | fdisk /dev/sdb
+   43  sudo fdisk /dev/sdb
+   44  mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   45  sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   46  mkdir /data/mephi-web
+   47  mkdir -p /data/mephi-web
+   48* sudo mkdir /data
+   49  sudo mkdir -p /data/mephi-web
+   50  blkid
+   51  nano /etc/fstab
+   52  blkid
+   53  sudo blkid
+   54  nano /etc/fstab
+   55  echo "LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 0" >>/etc/fstab
+   56  sudo echo "LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 0" >>/etc/fstab
+   57  sudo bash -c 'echo "LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 0" >>/etc/fstab'
+   58  sudo nano /etc/fstab
+   59  mount -a
+   60  sudo mount -a
+   61  systemctl daemon-reload 
+   62  sudo mount -a
+   63  ls
+   64  touh /data/mephi-web/test.txt
+   65  touch /data/mephi-web/test.txt
+   66  systemctl start nginx
+   67  systemctl enable nginx
+   68  journalctl -u nginx --since "5 minutes ago" > /tmp/ngnix_recent_logs.txt
+   69* cat /ngnix_recent_logs.txt 
+   70  journalctl -u nginx --since "5 minutes ago" > ngnix_recent_logs.txt
+   71  ping -c 4 8.8.8.8 > network_check.txt
+   72  ping -c 4 192.168.1.1 >> network_check.txt 
+   73  cat network_check.txt 
+   74  groupadd mephi-devs
+   75  sudo groupadd mephi-devs
+   76  sudo useradd -m mephi-admin
+   77  passwd mephi-admin
+   78  sudo passwd mephi-admin
+   79  usermod -aG mephi-devs mephi-admin
+   80  sudo usermod -aG mephi-devs mephi-admin
+   81  chown mephi-admin:mephi-devs /data/mephi-web
+   82  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   83  chmod 2775 /data/mephi-web
+   84  sudo chmod 2775 /data/mephi-web
+   85  getenforce 
+   86  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   87  sudo restorecon -Rv /data/mephi-web
+   88  sudo chmod u-s /usr/sbin/tcpdump 
+   89  sudo setcap cap_net_raw,cap_net_admin+ep /usr/sbin/tcpdump 
+   90  sudo -u mephi-admin tcpdump --help
+   91* sudo bashecho root > /etc/ssh/denied_users
+   92  hestory | grep bash
+   93  hestory | grep "bash"
+   94  history 
+
+   42  sudo nano /etc/nginx/nginx.conf
+   43  systemctl restart nginx
+   44  curl http://localhost
+   45  curl http://192.168.1.100
+   46  history
+   47  history >/project_history.txt
+   48  history > ~/project_history.txt

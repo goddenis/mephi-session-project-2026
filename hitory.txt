@@ -1,0 +1,43 @@
+   10  ip a
+   11  nmcli con show 
+   12  nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.100/24
+   13  nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
+   14  nmcli con mod "Wired connection 1" ipv4.dns 8.8.8.8
+   15  nmcli con mod "Wired connection 1" ipv4.method manual
+   16  nmcli con up "Wired connection 1"
+   17  hostnamectl set-hostname mephi-2026.domain.local
+   21  ip route
+   22  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   23  ping -c 4 192.168.1.1 >> /tmp/network_check.txt 
+   26  sudo dnf install -y nginx tcpdump libcap-ng-utils
+   27  cd /tmp
+   28  dnf download tcpdump
+   31  sudo rpm -ivh tcpdump-4.99.6-2.fc43.x86_64.rpm 
+   39  sudo fdisk /dev/sdb
+   45  sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   50  blkid
+   57  sudo bash -c 'echo "LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 0" >>/etc/fstab'
+   60  sudo mount -a
+   61  systemctl daemon-reload 
+   66  systemctl start nginx
+   67  systemctl enable nginx
+   68  journalctl -u nginx --since "5 minutes ago" > /tmp/ngnix_recent_logs.txt
+   75  sudo groupadd mephi-devs
+   76  sudo useradd -m mephi-admin
+   78  sudo passwd mephi-admin
+   80  sudo usermod -aG mephi-devs mephi-admin
+   82  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   84  sudo chmod 2775 /data/mephi-web
+   85  getenforce 
+   86  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   87  sudo restorecon -Rv /data/mephi-web
+   88  sudo chmod u-s /usr/sbin/tcpdump 
+   89  sudo setcap cap_net_raw,cap_net_admin+ep /usr/sbin/tcpdump 
+   90  sudo -u mephi-admin tcpdump --help
+   91* sudo bashecho root > /etc/ssh/denied_users
+   42  sudo nano /etc/nginx/nginx.conf
+   43  systemctl restart nginx
+   44  curl http://localhost
+   45  curl http://192.168.1.100
+   46  history
+
